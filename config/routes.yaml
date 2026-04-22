@@ -1,0 +1,75 @@
+# Rutas internacionales a comparar (origen: Peru -> destinos fuera de Peru)
+# Estas son las rutas que el scraper consultará en eDreams.pe y en las webs oficiales
+# de las aerolíneas que las operan.
+
+currency: USD
+search:
+  adults: 1
+  children: 0
+  cabin: ECONOMY
+  one_way: false
+  # Ventana de búsqueda: hoy + offset_days para la ida, + trip_length_days para la vuelta
+  offset_days: 30
+  trip_length_days: 7
+
+routes:
+  - origin: LIM
+    origin_name: "Lima"
+    destination: MIA
+    destination_name: "Miami"
+    carriers: [LA, AA, CM]      # LATAM, American, Copa
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: MEX
+    destination_name: "Ciudad de México"
+    carriers: [AM, LA, CM]      # Aeroméxico, LATAM, Copa
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: MAD
+    destination_name: "Madrid"
+    carriers: [IB, LA, AF]      # Iberia, LATAM, Air France
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: SCL
+    destination_name: "Santiago de Chile"
+    carriers: [LA, H2, JA]      # LATAM, Sky Airline, JetSMART
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: BOG
+    destination_name: "Bogotá"
+    carriers: [AV, LA, CM]      # Avianca, LATAM, Copa
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: PTY
+    destination_name: "Ciudad de Panamá"
+    carriers: [CM, LA]          # Copa, LATAM
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: EZE
+    destination_name: "Buenos Aires"
+    carriers: [LA, AR, JA]      # LATAM, Aerolíneas Argentinas, JetSMART
+
+  - origin: LIM
+    origin_name: "Lima"
+    destination: JFK
+    destination_name: "Nueva York"
+    carriers: [LA, DL, AA]      # LATAM, Delta, American
+
+# Umbral (en USD) para considerar que existe una diferencia "relevante"
+price_diff_threshold_usd: 30
+
+# Configuración del scraper
+scraper:
+  headless: true
+  timeout_ms: 45000
+  min_delay_s: 3
+  max_delay_s: 8
+  retries: 2
+  # Si es true, ante fallos de scraping usa datos simulados para poder probar el flujo
+  fallback_to_demo: true

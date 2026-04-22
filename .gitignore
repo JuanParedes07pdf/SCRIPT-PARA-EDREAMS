@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+output/*.xlsx
+output/*.csv
+!output/.gitkeep
+.playwright/
+.streamlit/secrets.toml
