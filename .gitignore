@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+.streamlit/
+# Conservamos los outputs de ejemplo para que el dashboard sea reproducible.
+# Si prefieres no versionarlos, descomenta la siguiente línea:
+# output/

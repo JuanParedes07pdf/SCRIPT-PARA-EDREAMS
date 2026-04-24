@@ -1,0 +1,98 @@
+# ------------------------------------------------------------
+# Configuración del comparador eDreams vs. aerolíneas oficiales
+# ------------------------------------------------------------
+# Los precios se obtienen para las mismas rutas / fechas / pax
+# en ambos lados y luego se comparan. El umbral marca a partir
+# de qué diferencia (USD) se considera relevante (aprox 30 USD).
+# ------------------------------------------------------------
+
+general:
+  currency: USD
+  # Umbral de diferencia que se resalta en el dashboard/Excel
+  diff_threshold_usd: 30
+  passengers:
+    adults: 1
+    children: 0
+    infants: 0
+  cabin: ECONOMY
+  request_timeout_seconds: 45
+  # Si está en true se evita el scrape real y se usan data/sample_prices.json
+  use_sample_data: true
+
+# Rutas internacionales (origen fuera o hacia fuera de Perú)
+# Todas las rutas son outbound Lima -> destino internacional.
+routes:
+  - id: LIM-MIA
+    origin: LIM
+    destination: MIA
+    depart_date: "2026-06-15"
+    return_date: "2026-06-29"
+    airlines: [LA, AA, CM]     # LATAM, American, Copa
+  - id: LIM-MAD
+    origin: LIM
+    destination: MAD
+    depart_date: "2026-07-10"
+    return_date: "2026-07-24"
+    airlines: [LA, IB, AF]     # LATAM, Iberia, Air France
+  - id: LIM-MEX
+    origin: LIM
+    destination: MEX
+    depart_date: "2026-05-20"
+    return_date: "2026-05-30"
+    airlines: [AM, CM, LA]     # Aeromexico, Copa, LATAM
+  - id: LIM-BOG
+    origin: LIM
+    destination: BOG
+    depart_date: "2026-06-05"
+    return_date: "2026-06-15"
+    airlines: [AV, LA, CM]     # Avianca, LATAM, Copa
+  - id: LIM-SCL
+    origin: LIM
+    destination: SCL
+    depart_date: "2026-06-18"
+    return_date: "2026-06-25"
+    airlines: [LA, H2, JA]     # LATAM, Sky, JetSmart
+  - id: LIM-GRU
+    origin: LIM
+    destination: GRU
+    depart_date: "2026-07-02"
+    return_date: "2026-07-12"
+    airlines: [LA, G3, AD]     # LATAM, Gol, Azul
+  - id: LIM-JFK
+    origin: LIM
+    destination: JFK
+    depart_date: "2026-08-10"
+    return_date: "2026-08-24"
+    airlines: [LA, AA, DL]     # LATAM, American, Delta
+  - id: LIM-PTY
+    origin: LIM
+    destination: PTY
+    depart_date: "2026-05-12"
+    return_date: "2026-05-19"
+    airlines: [CM, LA]         # Copa, LATAM
+
+# URLs canónicas de cada aerolínea (para construir la query de búsqueda)
+airlines:
+  LA:  { name: "LATAM Airlines",   site: "https://www.latamairlines.com" }
+  AA:  { name: "American Airlines", site: "https://www.aa.com" }
+  CM:  { name: "Copa Airlines",    site: "https://www.copaair.com" }
+  AV:  { name: "Avianca",          site: "https://www.avianca.com" }
+  IB:  { name: "Iberia",           site: "https://www.iberia.com" }
+  AF:  { name: "Air France",       site: "https://www.airfrance.com" }
+  AM:  { name: "Aeromexico",       site: "https://www.aeromexico.com" }
+  DL:  { name: "Delta Air Lines",  site: "https://www.delta.com" }
+  H2:  { name: "Sky Airline",      site: "https://www.skyairline.com" }
+  JA:  { name: "JetSmart",         site: "https://www.jetsmart.com" }
+  G3:  { name: "Gol",              site: "https://www.voegol.com.br" }
+  AD:  { name: "Azul",             site: "https://www.voeazul.com.br" }
+
+edreams:
+  base_url: "https://www.edreams.pe"
+  # Plantilla de URL de resultados (tras introducir origen/destino/fechas)
+  search_path: "/vuelos/resultados"
+  # Selectores CSS clave observados en 2025/2026 (pueden cambiar)
+  selectors:
+    price_card: "[data-testid='itinerary-card']"
+    total_price: "[data-testid='total-price']"
+    airline_name: "[data-testid='airline-name']"
+    stops: "[data-testid='stops-label']"
