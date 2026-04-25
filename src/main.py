@@ -21,10 +21,8 @@ import yaml
 from rich.console import Console
 from rich.table import Table
 
-from .airline_scraper import scrape_airline
 from .comparator import compare
 from .demo_data import generate_demo_data
-from .edreams_scraper import scrape_edreams
 from .excel_exporter import export_to_excel
 from .models import FlightOffer, PriceComparison
 
@@ -45,6 +43,10 @@ def _load_config(path: Path) -> dict:
 async def _scrape_route(route: dict, depart: date, return_: date, cfg: dict) -> tuple[
     list[FlightOffer], list[FlightOffer]
 ]:
+    # Importación perezosa: solo cargamos Playwright si vamos a hacer scraping real.
+    from .airline_scraper import scrape_airline
+    from .edreams_scraper import scrape_edreams
+
     scraper_cfg = cfg["scraper"]
     ed_offers = await scrape_edreams(
         route["origin"], route["destination"], depart, return_,
