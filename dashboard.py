@@ -136,14 +136,13 @@ def main() -> None:
         st.plotly_chart(fig, use_container_width=True)
 
     with c2:
-        st.subheader("eDreams vs Aerolínea")
+        st.subheader("eDreams vs Aerolínea (paridad)")
         fig2 = px.scatter(
             f,
             x="precio_aerolinea_usd",
             y="precio_edreams_usd",
             color="aerolinea",
             hover_data=["ruta"] if "ruta" in f.columns else None,
-            size="diferencia_usd".__str__() if False else None,
         )
         lim = max(f["precio_edreams_usd"].max(), f["precio_aerolinea_usd"].max()) * 1.05
         fig2.add_shape(type="line", x0=0, y0=0, x1=lim, y1=lim,
@@ -151,20 +150,68 @@ def main() -> None:
         fig2.update_layout(height=460, margin=dict(l=10, r=10, t=30, b=10))
         st.plotly_chart(fig2, use_container_width=True)
 
-    st.subheader("Δ promedio por aerolínea")
-    by_air = (
-        f.groupby("aerolinea", as_index=False)
-        .agg(dif_promedio=("diferencia_usd", "mean"),
-             vuelos=("diferencia_usd", "count"))
-        .sort_values("dif_promedio", ascending=False)
-    )
-    fig3 = px.bar(
-        by_air, x="aerolinea", y="dif_promedio",
-        color="dif_promedio", color_continuous_scale="RdYlGn_r",
-        text="vuelos",
-    )
-    fig3.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10))
-    st.plotly_chart(fig3, use_container_width=True)
+    c3, c4 = st.columns(2)
+    with c3:
+        st.subheader("Δ promedio por aerolínea")
+        by_air = (
+            f.groupby("aerolinea", as_index=False)
+            .agg(dif_promedio=("diferencia_usd", "mean"),
+                 vuelos=("diferencia_usd", "count"))
+            .sort_values("dif_promedio", ascending=False)
+        )
+        fig3 = px.bar(
+            by_air, x="aerolinea", y="dif_promedio",
+            color="dif_promedio", color_continuous_scale="RdYlGn_r",
+            text="vuelos",
+            labels={"dif_promedio": "Δ promedio USD", "aerolinea": "Aerolínea"},
+        )
+        fig3.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10))
+        st.plotly_chart(fig3, use_container_width=True)
+
+    with c4:
+        st.subheader("Distribución de Δ USD")
+        fig_dist = px.histogram(
+            f, x="diferencia_usd", nbins=20, marginal="box",
+            color_discrete_sequence=["#1F4E78"],
+            labels={"diferencia_usd": "Δ USD (eDreams − Aerolínea)"},
+        )
+        fig_dist.add_vline(x=thr, line_dash="dash", line_color="red")
+        fig_dist.add_vline(x=-thr, line_dash="dash", line_color="green")
+        fig_dist.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10))
+        st.plotly_chart(fig_dist, use_container_width=True)
+
+    if "ruta" in f.columns:
+        st.subheader("Heatmap Ruta × Aerolínea (Δ USD promedio)")
+        pivot = (
+            f.pivot_table(
+                index="ruta", columns="aerolinea",
+                values="diferencia_usd", aggfunc="mean",
+            )
+            .round(2)
+        )
+        fig_heat = px.imshow(
+            pivot, text_auto=".0f", aspect="auto",
+            color_continuous_scale="RdYlGn_r", color_continuous_midpoint=0,
+            labels=dict(color="Δ USD"),
+        )
+        fig_heat.update_layout(height=420, margin=dict(l=10, r=10, t=30, b=10))
+        st.plotly_chart(fig_heat, use_container_width=True)
+
+    c5, c6 = st.columns(2)
+    with c5:
+        st.subheader("Top 10 — Reservar en eDreams (ahorra)")
+        top_save = f.nsmallest(10, "diferencia_usd")[
+            [c for c in ["ruta", "aerolinea", "precio_edreams_usd",
+                         "precio_aerolinea_usd", "diferencia_usd"] if c in f.columns]
+        ]
+        st.dataframe(top_save, use_container_width=True, hide_index=True)
+    with c6:
+        st.subheader("Top 10 — Reservar directo en aerolínea (ahorra)")
+        top_air = f.nlargest(10, "diferencia_usd")[
+            [c for c in ["ruta", "aerolinea", "precio_edreams_usd",
+                         "precio_aerolinea_usd", "diferencia_usd"] if c in f.columns]
+        ]
+        st.dataframe(top_air, use_container_width=True, hide_index=True)
 
     st.subheader("Tabla detallada")
     st.dataframe(
