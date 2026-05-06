@@ -137,13 +137,15 @@ def main() -> None:
 
     with c2:
         st.subheader("eDreams vs Aerolínea")
+        f_scatter = f.assign(_abs_diff=f["diferencia_usd"].abs())
         fig2 = px.scatter(
-            f,
+            f_scatter,
             x="precio_aerolinea_usd",
             y="precio_edreams_usd",
             color="aerolinea",
-            hover_data=["ruta"] if "ruta" in f.columns else None,
-            size="diferencia_usd".__str__() if False else None,
+            hover_data=["ruta"] if "ruta" in f_scatter.columns else None,
+            size="_abs_diff",
+            size_max=22,
         )
         lim = max(f["precio_edreams_usd"].max(), f["precio_aerolinea_usd"].max()) * 1.05
         fig2.add_shape(type="line", x0=0, y0=0, x1=lim, y1=lim,

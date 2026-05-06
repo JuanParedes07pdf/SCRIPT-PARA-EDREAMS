@@ -137,6 +137,62 @@ def export_to_excel(
                 wss.set_column(i, i, 22)
             wss.freeze_panes(1, 0)
 
+        # Hoja "Dashboard" con gráficos nativos de Excel
+        if not df_comp.empty:
+            df_dash = df_comp.assign(
+                vuelo=df_comp["ruta"] + " · " + df_comp["aerolinea"]
+            )[["vuelo", "precio_edreams_usd", "precio_aerolinea_usd",
+               "diferencia_usd", "cumple_umbral"]].sort_values(
+                "diferencia_usd", key=lambda s: s.abs(), ascending=False
+            ).reset_index(drop=True)
+            df_dash.to_excel(writer, sheet_name="Dashboard", index=False, startrow=20)
+            wsd = writer.sheets["Dashboard"]
+            wsd.write("A1", "Dashboard de comparación eDreams vs aerolíneas",
+                      wb.add_format({"bold": True, "font_size": 14}))
+            wsd.write("A2", f"Umbral relevante: USD {threshold_usd:.0f}")
+            wsd.write("A3", f"Vuelos comparados: {len(df_dash)} · "
+                            f"Casos sobre umbral: {int(df_dash['cumple_umbral'].sum())}")
+            for i, col in enumerate(df_dash.columns):
+                wsd.write(20, i, col, fmt_header)
+                wsd.set_column(i, i, 26 if i == 0 else 18)
+
+            n = len(df_dash)
+            data_first = 22  # 1-based: encabezado en fila 21 → datos desde 22
+            data_last = 21 + n
+
+            chart_diff = wb.add_chart({"type": "bar"})
+            chart_diff.add_series({
+                "name": "Δ USD (eDreams − Aerolínea)",
+                "categories": ["Dashboard", data_first - 1, 0, data_last - 1, 0],
+                "values":     ["Dashboard", data_first - 1, 3, data_last - 1, 3],
+                "data_labels": {"value": True, "num_format": '"USD" #,##0'},
+                "fill": {"color": "#C0504D"},
+            })
+            chart_diff.set_title({"name": "Diferencia USD por vuelo"})
+            chart_diff.set_x_axis({"name": "Δ USD (negativo = eDreams más barato)"})
+            chart_diff.set_y_axis({"name": "Vuelo"})
+            chart_diff.set_legend({"none": True})
+            chart_diff.set_size({"width": 720, "height": max(360, 22 * n + 60)})
+            wsd.insert_chart("G1", chart_diff)
+
+            chart_cmp = wb.add_chart({"type": "column"})
+            chart_cmp.add_series({
+                "name": "eDreams",
+                "categories": ["Dashboard", data_first - 1, 0, data_last - 1, 0],
+                "values":     ["Dashboard", data_first - 1, 1, data_last - 1, 1],
+                "fill": {"color": "#1F4E78"},
+            })
+            chart_cmp.add_series({
+                "name": "Aerolínea oficial",
+                "categories": ["Dashboard", data_first - 1, 0, data_last - 1, 0],
+                "values":     ["Dashboard", data_first - 1, 2, data_last - 1, 2],
+                "fill": {"color": "#2E9E5F"},
+            })
+            chart_cmp.set_title({"name": "Precio eDreams vs precio aerolínea (USD)"})
+            chart_cmp.set_y_axis({"name": "USD"})
+            chart_cmp.set_size({"width": 720, "height": 380})
+            wsd.insert_chart("G22", chart_cmp)
+
         # Hojas con data cruda
         if not df_ed.empty:
             df_ed.to_excel(writer, sheet_name="eDreams (raw)", index=False)
