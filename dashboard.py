@@ -143,7 +143,6 @@ def main() -> None:
             y="precio_edreams_usd",
             color="aerolinea",
             hover_data=["ruta"] if "ruta" in f.columns else None,
-            size="diferencia_usd".__str__() if False else None,
         )
         lim = max(f["precio_edreams_usd"].max(), f["precio_aerolinea_usd"].max()) * 1.05
         fig2.add_shape(type="line", x0=0, y0=0, x1=lim, y1=lim,

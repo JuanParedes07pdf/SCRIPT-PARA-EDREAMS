@@ -1,24 +1,24 @@
 origin,destination,carrier,aerolinea,fecha_ida,fecha_vuelta,precio_edreams_usd,precio_aerolinea_usd,diferencia_usd,diferencia_pct,cumple_umbral,edreams_url,airline_url,observado_en,ruta
-LIM,MEX,AM,Aeroméxico,2026-05-22,2026-05-29,539.18,456.53,82.65,18.1,True,https://www.edreams.pe/,https://www.aeromexico.com,2026-04-22 07:28:38.660320,LIM → MEX
-LIM,MEX,CM,Copa Airlines,2026-05-22,2026-05-29,419.32,497.03,-77.71,-15.63,True,https://www.edreams.pe/,https://www.copaair.com,2026-04-22 07:28:38.660333,LIM → MEX
-LIM,BOG,CM,Copa Airlines,2026-05-22,2026-05-29,309.09,239.37,69.72,29.13,True,https://www.edreams.pe/,https://www.copaair.com,2026-04-22 07:28:38.660394,LIM → BOG
-LIM,MAD,AF,Air France,2026-05-22,2026-05-29,889.39,957.94,-68.55,-7.16,True,https://www.edreams.pe/,https://www.airfrance.com,2026-04-22 07:28:38.660354,LIM → MAD
-LIM,MAD,IB,Iberia,2026-05-22,2026-05-29,923.48,858.52,64.96,7.57,True,https://www.edreams.pe/,https://www.iberia.com,2026-04-22 07:28:38.660338,LIM → MAD
-LIM,JFK,LA,LATAM,2026-05-22,2026-05-29,694.43,632.07,62.36,9.87,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660429,LIM → JFK
-LIM,PTY,LA,LATAM,2026-05-22,2026-05-29,253.64,315.49,-61.85,-19.6,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660408,LIM → PTY
-LIM,EZE,JA,JetSMART,2026-05-22,2026-05-29,328.59,389.92,-61.33,-15.73,True,https://www.edreams.pe/,https://jetsmart.com,2026-04-22 07:28:38.660424,LIM → EZE
-LIM,BOG,LA,LATAM,2026-05-22,2026-05-29,334.18,274.65,59.53,21.67,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660389,LIM → BOG
-LIM,PTY,CM,Copa Airlines,2026-05-22,2026-05-29,395.3,337.38,57.92,17.17,True,https://www.edreams.pe/,https://www.copaair.com,2026-04-22 07:28:38.660401,LIM → PTY
-LIM,MEX,LA,LATAM,2026-05-22,2026-05-29,465.89,519.08,-53.19,-10.25,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660326,LIM → MEX
-LIM,SCL,H2,Sky Airline,2026-05-22,2026-05-29,155.49,208.54,-53.05,-25.44,True,https://www.edreams.pe/,https://www.skyairline.com,2026-04-22 07:28:38.660374,LIM → SCL
-LIM,JFK,AA,American Airlines,2026-05-22,2026-05-29,630.2,681.39,-51.19,-7.51,True,https://www.edreams.pe/,https://www.aa.com,2026-04-22 07:28:38.660439,LIM → JFK
-LIM,BOG,AV,Avianca,2026-05-22,2026-05-29,220.0,270.21,-50.21,-18.58,True,https://www.edreams.pe/,https://www.avianca.com,2026-04-22 07:28:38.660384,LIM → BOG
-LIM,MIA,CM,Copa Airlines,2026-05-22,2026-05-29,570.42,525.12,45.3,8.63,True,https://www.edreams.pe/,https://www.copaair.com,2026-04-22 07:28:38.660315,LIM → MIA
-LIM,SCL,LA,LATAM,2026-05-22,2026-05-29,198.48,242.58,-44.1,-18.18,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660368,LIM → SCL
-LIM,MAD,LA,LATAM,2026-05-22,2026-05-29,873.27,916.81,-43.54,-4.75,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660347,LIM → MAD
-LIM,EZE,AR,Aerolíneas Argentinas,2026-05-22,2026-05-29,471.73,432.65,39.08,9.03,True,https://www.edreams.pe/,https://www.aerolineas.com.ar,2026-04-22 07:28:38.660419,LIM → EZE
-LIM,SCL,JA,JetSMART,2026-05-22,2026-05-29,283.89,246.28,37.61,15.27,True,https://www.edreams.pe/,https://jetsmart.com,2026-04-22 07:28:38.660379,LIM → SCL
-LIM,EZE,LA,LATAM,2026-05-22,2026-05-29,419.74,432.66,-12.92,-2.99,False,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660414,LIM → EZE
-LIM,MIA,LA,LATAM,2026-05-22,2026-05-29,536.6,544.9,-8.3,-1.52,False,https://www.edreams.pe/,https://www.latamairlines.com,2026-04-22 07:28:38.660301,LIM → MIA
-LIM,JFK,DL,Delta,2026-05-22,2026-05-29,696.83,704.69,-7.86,-1.12,False,https://www.edreams.pe/,https://www.delta.com,2026-04-22 07:28:38.660434,LIM → JFK
-LIM,MIA,AA,American Airlines,2026-05-22,2026-05-29,484.77,481.71,3.06,0.64,False,https://www.edreams.pe/,https://www.aa.com,2026-04-22 07:28:38.660310,LIM → MIA
+LIM,MEX,AM,Aeroméxico,2026-06-08,2026-06-15,539.18,456.53,82.65,18.1,True,https://www.edreams.pe/,https://www.aeromexico.com,2026-05-09 07:06:13.226515,LIM → MEX
+LIM,MEX,CM,Copa Airlines,2026-06-08,2026-06-15,419.32,497.03,-77.71,-15.63,True,https://www.edreams.pe/,https://www.copaair.com,2026-05-09 07:06:13.226528,LIM → MEX
+LIM,BOG,CM,Copa Airlines,2026-06-08,2026-06-15,309.09,239.37,69.72,29.13,True,https://www.edreams.pe/,https://www.copaair.com,2026-05-09 07:06:13.226588,LIM → BOG
+LIM,MAD,AF,Air France,2026-06-08,2026-06-15,889.39,957.94,-68.55,-7.16,True,https://www.edreams.pe/,https://www.airfrance.com,2026-05-09 07:06:13.226550,LIM → MAD
+LIM,MAD,IB,Iberia,2026-06-08,2026-06-15,923.48,858.52,64.96,7.57,True,https://www.edreams.pe/,https://www.iberia.com,2026-05-09 07:06:13.226535,LIM → MAD
+LIM,JFK,LA,LATAM,2026-06-08,2026-06-15,694.43,632.07,62.36,9.87,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226625,LIM → JFK
+LIM,PTY,LA,LATAM,2026-06-08,2026-06-15,253.64,315.49,-61.85,-19.6,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226600,LIM → PTY
+LIM,EZE,JA,JetSMART,2026-06-08,2026-06-15,328.59,389.92,-61.33,-15.73,True,https://www.edreams.pe/,https://jetsmart.com,2026-05-09 07:06:13.226619,LIM → EZE
+LIM,BOG,LA,LATAM,2026-06-08,2026-06-15,334.18,274.65,59.53,21.67,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226582,LIM → BOG
+LIM,PTY,CM,Copa Airlines,2026-06-08,2026-06-15,395.3,337.38,57.92,17.17,True,https://www.edreams.pe/,https://www.copaair.com,2026-05-09 07:06:13.226594,LIM → PTY
+LIM,MEX,LA,LATAM,2026-06-08,2026-06-15,465.89,519.08,-53.19,-10.25,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226522,LIM → MEX
+LIM,SCL,H2,Sky Airline,2026-06-08,2026-06-15,155.49,208.54,-53.05,-25.44,True,https://www.edreams.pe/,https://www.skyairline.com,2026-05-09 07:06:13.226563,LIM → SCL
+LIM,JFK,AA,American Airlines,2026-06-08,2026-06-15,630.2,681.39,-51.19,-7.51,True,https://www.edreams.pe/,https://www.aa.com,2026-05-09 07:06:13.226637,LIM → JFK
+LIM,BOG,AV,Avianca,2026-06-08,2026-06-15,220.0,270.21,-50.21,-18.58,True,https://www.edreams.pe/,https://www.avianca.com,2026-05-09 07:06:13.226576,LIM → BOG
+LIM,MIA,CM,Copa Airlines,2026-06-08,2026-06-15,570.42,525.12,45.3,8.63,True,https://www.edreams.pe/,https://www.copaair.com,2026-05-09 07:06:13.226509,LIM → MIA
+LIM,SCL,LA,LATAM,2026-06-08,2026-06-15,198.48,242.58,-44.1,-18.18,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226557,LIM → SCL
+LIM,MAD,LA,LATAM,2026-06-08,2026-06-15,873.27,916.81,-43.54,-4.75,True,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226544,LIM → MAD
+LIM,EZE,AR,Aerolíneas Argentinas,2026-06-08,2026-06-15,471.73,432.65,39.08,9.03,True,https://www.edreams.pe/,https://www.aerolineas.com.ar,2026-05-09 07:06:13.226613,LIM → EZE
+LIM,SCL,JA,JetSMART,2026-06-08,2026-06-15,283.89,246.28,37.61,15.27,True,https://www.edreams.pe/,https://jetsmart.com,2026-05-09 07:06:13.226569,LIM → SCL
+LIM,EZE,LA,LATAM,2026-06-08,2026-06-15,419.74,432.66,-12.92,-2.99,False,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226606,LIM → EZE
+LIM,MIA,LA,LATAM,2026-06-08,2026-06-15,536.6,544.9,-8.3,-1.52,False,https://www.edreams.pe/,https://www.latamairlines.com,2026-05-09 07:06:13.226493,LIM → MIA
+LIM,JFK,DL,Delta,2026-06-08,2026-06-15,696.83,704.69,-7.86,-1.12,False,https://www.edreams.pe/,https://www.delta.com,2026-05-09 07:06:13.226631,LIM → JFK
+LIM,MIA,AA,American Airlines,2026-06-08,2026-06-15,484.77,481.71,3.06,0.64,False,https://www.edreams.pe/,https://www.aa.com,2026-05-09 07:06:13.226502,LIM → MIA
