@@ -9,3 +9,4 @@ output/*.csv
 !output/.gitkeep
 .playwright/
 .streamlit/secrets.toml
+output/dashboard_bi.html

@@ -82,7 +82,7 @@ el sistema cae al **modo demo** (configurable con `fallback_to_demo: false`).
 python -m src.main --demo
 ```
 
-### 3. Dashboard BI
+### 3. Dashboard BI — interactivo (Streamlit)
 
 ```bash
 streamlit run dashboard.py
@@ -95,6 +95,16 @@ streamlit run dashboard.py
 - Gráficos: barras Δ por vuelo, scatter eDreams vs aerolínea, Δ promedio por
   aerolínea.
 - Descarga del subconjunto filtrado como CSV.
+
+### 3b. Dashboard BI — estático (HTML autocontenido)
+
+```bash
+python scripts/build_html_dashboard.py
+```
+
+Genera `output/dashboard_bi.html`: un único archivo con KPIs y gráficos
+Plotly que se abre en cualquier navegador, sin necesidad de levantar
+Streamlit. Útil para entregables ejecutivos o para subir a un bucket estático.
 
 ### 4. Regenerar el dataset demo
 
