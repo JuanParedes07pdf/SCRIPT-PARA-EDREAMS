@@ -6,7 +6,9 @@ precios publicados en las webs oficiales de las aerolíneas y reporta las
 diferencias ≥ **USD 30** en:
 
 - Un **Excel** con formato condicional (`output/comparativa_edreams.xlsx`).
-- Un **Dashboard BI** interactivo en Streamlit (`dashboard.py`).
+- Un **Dashboard BI estático** en HTML + Plotly (`output/dashboard.html`,
+  se abre con doble click, no requiere servidor).
+- Un **Dashboard BI interactivo** en Streamlit (`dashboard.py`).
 
 ---
 
@@ -38,6 +40,7 @@ de precios**. Antes de ejecutarlo en producción:
 │   ├── carriers.py           # Catálogo de aerolíneas + URL de búsqueda
 │   ├── comparator.py         # Match por (ruta, aerolínea, fechas) y Δ USD
 │   ├── excel_exporter.py     # Excel multi-hoja con formato condicional
+│   ├── html_dashboard.py     # Dashboard BI estático (Plotly + HTML)
 │   ├── demo_data.py          # Dataset simulado reproducible
 │   └── main.py               # Orquestador CLI
 ├── dashboard.py              # BI dashboard (Streamlit + Plotly)

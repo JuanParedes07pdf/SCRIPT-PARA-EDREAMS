@@ -6,6 +6,7 @@ venv/
 .DS_Store
 output/*.xlsx
 output/*.csv
+output/*.html
 !output/.gitkeep
 .playwright/
 .streamlit/secrets.toml

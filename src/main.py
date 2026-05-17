@@ -26,6 +26,7 @@ from .comparator import compare
 from .demo_data import generate_demo_data
 from .edreams_scraper import scrape_edreams
 from .excel_exporter import export_to_excel
+from .html_dashboard import export_html_dashboard
 from .models import FlightOffer, PriceComparison
 
 log = logging.getLogger("edreams-compare")
@@ -127,6 +128,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--demo", action="store_true", help="Usa solo datos demo (sin scraping)")
     p.add_argument("--out-excel", type=Path, default=OUTPUT_DIR / "comparativa_edreams.xlsx")
     p.add_argument("--out-csv", type=Path, default=OUTPUT_DIR / "comparisons.csv")
+    p.add_argument("--out-html", type=Path, default=OUTPUT_DIR / "dashboard.html")
     p.add_argument("--verbose", action="store_true")
     return p.parse_args()
 
@@ -166,10 +168,12 @@ def main() -> None:
     _print_summary(comps, threshold)
     _save_csv(comps, args.out_csv)
     export_to_excel(comps, ed, air, args.out_excel, threshold_usd=threshold)
+    export_html_dashboard(comps, args.out_html, threshold_usd=threshold)
 
     console.print(f"\n[green]Excel:[/] {args.out_excel}")
     console.print(f"[green]CSV para dashboard:[/] {args.out_csv}")
-    console.print("[bold]Dashboard:[/] streamlit run dashboard.py")
+    console.print(f"[green]Dashboard HTML estático:[/] {args.out_html}")
+    console.print("[bold]Dashboard interactivo:[/] streamlit run dashboard.py")
 
 
 if __name__ == "__main__":
