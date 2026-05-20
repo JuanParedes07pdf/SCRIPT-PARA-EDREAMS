@@ -84,6 +84,10 @@ python -m src.main --demo
 
 ### 3. Dashboard BI
 
+Hay dos formas de verlo:
+
+**a) Interactivo (Streamlit):**
+
 ```bash
 streamlit run dashboard.py
 ```
@@ -95,6 +99,16 @@ streamlit run dashboard.py
 - Gráficos: barras Δ por vuelo, scatter eDreams vs aerolínea, Δ promedio por
   aerolínea.
 - Descarga del subconjunto filtrado como CSV.
+
+**b) Estático (HTML, sin servidor) — listo para compartir:**
+
+```bash
+python scripts/build_static_dashboard.py
+```
+
+Genera `output/dashboard.html`, un BI autocontenido (KPIs + 4 gráficos Plotly +
+tabla detallada) que se abre con doble click en el navegador. Útil para enviar
+por correo o publicar como reporte.
 
 ### 4. Regenerar el dataset demo
 
